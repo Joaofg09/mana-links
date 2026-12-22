@@ -122,9 +122,9 @@
   </footer>
 </main>
 <script>
-  // ?de=instagram|facebook|tiktok|mensagem|whatsapp|pinterest: mostra à Play Store e à Kiwify de onde a pessoa veio.
+  // ?de=instagram|facebook|tiktok|mensagem|whatsapp|pinterest|youtube: mostra à Play Store e à Kiwify de onde a pessoa veio.
   const de = new URLSearchParams(location.search).get('de');
-  if (['instagram', 'facebook', 'tiktok', 'mensagem', 'whatsapp', 'pinterest'].includes(de)) {
+  if (['instagram', 'facebook', 'tiktok', 'mensagem', 'whatsapp', 'pinterest', 'youtube'].includes(de)) {
     const utm = 'utm_source=' + de + '&utm_medium=social&utm_campaign=mana-links';
     document.querySelectorAll('a[href*="play.google.com"]').forEach(a => { a.href += '&referrer=' + encodeURIComponent(utm); });
     document.querySelectorAll('a[href*="pay.kiwify.com.br"]').forEach(a => { a.href += '?' + utm; });
