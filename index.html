@@ -121,5 +121,14 @@
     <a href="https://joaofg09.github.io/mana-diario-site/privacidade.html">Privacidade do app</a>
   </footer>
 </main>
+<script>
+  // ?de=instagram|facebook|tiktok|mensagem|whatsapp: mostra à Play Store e à Kiwify de onde a pessoa veio.
+  const de = new URLSearchParams(location.search).get('de');
+  if (['instagram', 'facebook', 'tiktok', 'mensagem', 'whatsapp'].includes(de)) {
+    const utm = 'utm_source=' + de + '&utm_medium=social&utm_campaign=mana-links';
+    document.querySelectorAll('a[href*="play.google.com"]').forEach(a => { a.href += '&referrer=' + encodeURIComponent(utm); });
+    document.querySelectorAll('a[href*="pay.kiwify.com.br"]').forEach(a => { a.href += '?' + utm; });
+  }
+</script>
 </body>
 </html>
